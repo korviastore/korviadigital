@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KORVIA — Yapay Zeka & 3D Tasarım Portföyü</title>
+<meta name="description" content="KORVIA | Yapay zeka entegrasyonları, generatif sanat, 3D tasarım ve etkileşimli deneyimler. Gelecekten bir portföy.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<!-- SEO JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"KORVIA",
+  "url":"https://korvia.example",
+  "logo":"https://korvia.example/logo.png",
+  "sameAs":["https://www.instagram.com/korviastore/"],
+  "description":"Yapay zeka ve 3D tasarım stüdyosu. Generatif sanat, etkileşimli deneyimler."
+}
+</script>
+
+<style>
+  :root{
+    --white:#fff; --black:#000;
+    --ink:#0B1220; --muted:#475569;
+
+    --navy-900:#0A0F1F; --navy-800:#0F172A; --navy-700:#111827; --navy-600:#1E293B;
+    --blue-900:#1E3A8A; --blue-800:#1E40AF; --blue-700:#1D4ED8; --blue-600:#2563EB; --blue-500:#3B82F6; --blue-400:#60A5FA; --blue-300:#93C5FD; --blue-200:#BFDBFE; --blue-100:#DBEAFE;
+
+    --bg:#FFFFFF; --bg-2:#F8FAFC; --panel:#F1F5F9; --panel-2:#E2E8F0; --line:#E5E7EB;
+
+    --r-xxl:26px; --r-xl:20px; --r-lg:16px; --r-md:12px;
+    --shadow-xs:0 1px 4px rgba(2,6,23,.08);
+    --shadow-sm:0 4px 14px rgba(2,6,23,.08);
+    --shadow-md:0 10px 32px rgba(2,6,23,.12);
+    --shadow-lg:0 18px 48px rgba(2,6,23,.16);
+    --focus:0 0 0 4px rgba(37,99,235,.18);
+    --t:.22s cubic-bezier(.37,.09,.24,1);
+
+    --grad-hero:
+      radial-gradient(900px 320px at 50% 50%, rgba(147,197,253,.16) 0%, transparent 50%),
+      radial-gradient(900px 320px at 50% 30%, rgba(59,130,246,.22) 0%, transparent 60%),
+      linear-gradient(90deg, #000 0%, #0F172A 40%, #1E40AF 50%, #0F172A 60%, #000 100%);
+
+    --neon: drop-shadow(0 0 10px rgba(59,130,246,.55)) drop-shadow(0 0 24px rgba(147,197,253,.45));
+
+    --z-nav:50; --z-progress:60; --z-toast:70; --z-hero:2;
+    --z-assistant:95;
+  }
+  body.dark{
+    --bg:#0A0F1F; --bg-2:#0B1220; --panel:#0F172A; --panel-2:#111827; --line:#1F2937;
+    --ink:#E5EAF3; --muted:#94A3B8;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0; overflow-x:hidden;}
+  body{
+    min-height:100vh; background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    transition:background-color .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease,background .65s ease;
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:inherit;text-decoration:none;transition:color .35s ease}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--blue-300);color:#0A0F1F}
+  body.dark ::selection{background:var(--blue-600);color:#0B1220}
+
+  .container{max-width:1220px;margin:0 auto;padding:0 20px}
+  .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .grid{display:grid;gap:16px}
+  .center{text-align:center}
+  .hide{display:none !important}
+  .mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}.mt-32{margin-top:32px}.mt-40{margin-top:40px}
+  .pt-40{padding-top:40px}.pb-40{padding-bottom:40px}
+
+  .btn{border:1px solid color-mix(in oklab, var(--line) 70%, var(--blue-500));background:linear-gradient(180deg,var(--panel),var(--panel-2));color:var(--ink);
+    padding:10px 14px;border-radius:12px;font-weight:900;cursor:pointer;
+    box-shadow:var(--shadow-xs);transition:transform .15s ease,box-shadow .25s ease,border-color .3s ease,filter .3s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm);border-color:color-mix(in oklab,var(--blue-500) 60%, var(--line))}
+  .btn:active{transform:translateY(0)}
+  .btn.pill{border-radius:999px;padding:10px 16px}
+  .btn[aria-busy="true"]{pointer-events:none;opacity:.7}
+
+  .input{width:100%;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in oklab, var(--line) 70%, var(--blue-500) 30%);outline:none;background:var(--bg);color:var(--ink);font-weight:600;transition:box-shadow .35s ease,border .45s ease,background .45s ease,color .45s ease}
+  .input:focus{box-shadow:0 0 0 4px rgba(37,99,235,.18);border-color:var(--blue-500);background:var(--bg-2)}
+  .input, .textarea{min-width:0}
+
+  .progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--blue-300),var(--blue-500),var(--blue-600));box-shadow:0 0 12px rgba(59,130,246,.25);z-index:var(--z-progress);transition:width .1s linear}
+
+  /* SABİT APPBAR (scroll’da opaklaşır) */
+  .appbar{
+    position:sticky;top:0;z-index:var(--z-nav);backdrop-filter:saturate(140%) blur(8px);
+    background:color-mix(in oklab, var(--bg) 78%, transparent);
+    border-bottom:1px solid color-mix(in oklab,var(--line) 70%, var(--blue-500) 30%);
+    transition:background .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .appbar.scrolled{
+    background:color-mix(in oklab, var(--bg) 88%, rgba(15,23,42,.32));
+    box-shadow:0 6px 20px rgba(2,6,23,.18);
+  }
+  .appbar .wrap{height:70px}
+
+  .brand{display:flex;align-items:center;gap:14px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;overflow:hidden}
+  .brand-mark{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:28px;height:28px;border-radius:8px;font-weight:900;font-size:16px;
+    background:linear-gradient(180deg, var(--blue-600), var(--blue-700));
+    color:#0B0B0B; box-shadow:0 2px 10px rgba(37,99,235,.25); border:1px solid rgba(37,99,235,.35)
+  }
+  .brand-name{display:inline-block;overflow:hidden}
+  .brand-name span{display:inline-block;color:var(--ink);animation:brandReveal 1.1s ease .15s both}
+  body.dark .brand-name span{color:#fff}
+  @keyframes brandReveal{0%{clip-path:inset(0 100% 0 0);transform:translateX(8px);opacity:.0}100%{clip-path:inset(0 0 0 0);transform:none;opacity:1}}
+
+  .nav{display:flex;align-items:center;gap:6px}
+  .nav a,.nav button{border:0;background:transparent;cursor:pointer;height:42px;padding:0 14px;border-radius:12px;font-weight:800;color:var(--muted);letter-spacing:.02em;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+  .nav a:hover,.nav button:hover{color:var(--ink);background:var(--panel);transform:translateY(-1px);box-shadow:0 0 0 1px inset rgba(59,130,246,.28)}
+  .nav a.active{color:var(--ink); background:var(--panel); border:1px solid color-mix(in oklab,var(--line) 60%, var(--blue-500))}
+  .nav a.shimmer{
+    position:relative;
+    color:transparent !important;
+    background-image: linear-gradient(90deg,#e5f0ff 0%,#93C5FD 15%,#FFFFFF 30%,#60A5FA 45%,#BFDBFE 60%,#FFFFFF 75%,#93C5FD 90%,#e5f0ff 100%);
+    -webkit-background-clip:text;background-clip:text;background-size:200% 100%;
+    animation:txtShimmer 5.6s linear infinite;text-shadow:none !important;
+  }
+
+  .toggle{width:42px;height:42px;border-radius:12px;border:1px solid color-mix(in oklab,var(--line) 70%, var(--blue-500));background:var(--panel);display:grid;place-items:center}
+  .toggle svg{width:18px;height:18px;fill:var(--muted)}
+
+  .nav-search{position:relative;display:flex;align-items:center; min-width:0}
+  #globalSearch{width:240px}
+  @media (max-width:900px){#globalSearch{width:180px}}
+  @media (max-width:640px){#globalSearch{display:none}}
+
+  .search-dd{position:absolute;top:46px;left:0;right:0;background:var(--bg);border:1px solid color-mix(in oklab,var(--line) 60%, var(--blue-500));border-radius:14px;box-shadow:0 18px 48px rgba(2,6,23,.16);padding:8px;display:none;max-height:340px;overflow:auto;z-index:80}
+  .search-dd.show{display:block}
+  .dd-section{padding:6px 8px 4px;font-size:.82rem;font-weight:900;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .dd-item{display:flex;gap:8px;padding:8px;border-radius:10px;cursor:pointer;align-items:flex-start}
+  .dd-item:hover{background:linear-gradient(180deg, color-mix(in oklab,var(--panel) 80%, var(--blue-200) 20%), var(--panel-2))}
+  .dd-item b{font-weight:900}
+  .dd-item .t{font-weight:800}
+  .dd-item .s{font-size:.92rem;color:var(--muted);font-weight:600}
+
+  header{background:var(--grad-hero);border-bottom:1px solid color-mix(in oklab,var(--line) 60%, var(--blue-500));position:relative;overflow:hidden}
+  .hero{padding:70px 0 56px;display:grid;gap:18px;justify-items:center;text-align:center;position:relative;z-index:var(--z-hero)}
+
+  .meta{
+    position:relative;display:inline-flex;gap:10px;align-items:center;padding:10px 18px;border-radius:999px;
+    background:#0F172A; color:#EAF2FF;font-weight:800;box-shadow:0 6px 18px rgba(2,6,23,.20);
+    border:1px solid rgba(96,165,250,.35)
+  }
+  .meta i{width:8px;height:8px;border-radius:999px;background:var(--blue-400);display:inline-block;box-shadow:0 0 0 3px rgba(59,130,246,.25)}
+
+  .meta-text{position:relative;display:inline-block;color:#EAF2FF;filter:var(--neon); will-change:transform}
+  .meta-text::after{
+    content:attr(data-text);position:absolute;inset:0;color:transparent;
+    background:linear-gradient(90deg,#cfe3ff 0%,#93C5FD 20%,#ffffff 40%,#60A5FA 60%,#BFDBFE 80%,#cfe3ff 100%);
+    -webkit-background-clip:text;background-clip:text;background-size:200% 100%;
+    animation:txtShimmer 6.2s linear infinite; filter:drop-shadow(0 0 6px rgba(147,197,253,.65)) drop-shadow(0 0 16px rgba(96,165,250,.45));
+  }
+  @keyframes txtShimmer{0%{background-position:0% 0}100%{background-position:200% 0}}
+
+  .brand-hero{margin-top:12px;margin-bottom:6px;font-size:clamp(40px,6.4vw,84px);line-height:1.02; font-weight:900; letter-spacing:.22em;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+  .hero .title{font-size:clamp(38px,6vw,64px);line-height:1.02;font-weight:900;letter-spacing:-.02em;color:#fff !important;text-shadow:0 2px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(16px) scale(.98);animation:heroIn .9s cubic-bezier(.2,.8,.2,1) .15s forwards}
+  @keyframes heroIn{to{opacity:1;transform:none}}
+  .hero .subtitle{color:#E8EEF7;font-size:clamp(15px,2.4vw,18px);font-weight:700;max-width:900px;opacity:0;transform:translateY(18px) scale(.985);animation:heroIn .9s cubic-bezier(.2,.8,.2,1) .28s forwards}
+  .stroke{height:2px;width:160px;border-radius:2px;margin:10px auto 0;background:linear-gradient(90deg, var(--blue-400), var(--blue-600), var(--blue-400));background-size:200% 100%;animation:flow 4s linear infinite;box-shadow:0 0 14px rgba(59,130,246,.25)}
+  @keyframes flow{0%{background-position:0 0}100%{background-position:200% 0}}
+
+  section{padding:40px 0}
+  .section-head{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:16px}
+  .section-title{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:1.06rem;color:var(--muted);text-align:center}
+  .underline{width:72px;height:2px;background:linear-gradient(90deg, var(--blue-600), var(--blue-300));border-radius:2px}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--blue-300),transparent);margin:18px 0}
+
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:900px){.skills{grid-template-columns:1fr}}
+  .skill-card{position:relative;background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid color-mix(in oklab, var(--line) 70%, var(--blue-500) 30%);border-radius:18px;padding:18px;box-shadow:var(--shadow-sm);overflow:hidden}
+  .skill-card::after{content:'';position:absolute;inset:-1px;border-radius:18px;background:conic-gradient(from 0deg, transparent 0 340deg, rgba(59,130,246,.45) 360deg);filter:blur(12px);opacity:.0;transition:opacity .35s ease}
+  .skill-card:hover::after{opacity:.9}
+  .skill-ico{font-size:1.6rem;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:color-mix(in oklab,var(--blue-500) 30%, var(--panel));margin-bottom:8px}
+  .skill-title{margin:0 0 6px;font-weight:900}
+  .skill-desc{margin:0;color:var(--muted);font-weight:600}
+
+  .grid-cat{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  @media (max-width:1200px){.grid-cat{grid-template-columns:repeat(4,1fr)}}
+  @media (max-width:900px){.grid-cat{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:620px){.grid-cat{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:420px){.grid-cat{grid-template-columns:1fr}}
+  .cat-card{position:relative;overflow:hidden;cursor:pointer;z-index:1;min-height:140px;padding:18px 14px;text-align:center;border-radius:26px;border:1px solid color-mix(in oklab, var(--line) 70%, var(--blue-500) 30%);
+    background:linear-gradient(180deg,var(--panel),var(--panel-2));box-shadow:var(--shadow-sm);transition:transform var(--t),border .45s ease,background .45s ease,box-shadow .45s ease}
+  .cat-card:hover{transform:translateY(-3px);border-color:color-mix(in oklab,var(--blue-500) 65%,var(--line));box-shadow:0 18px 48px rgba(59,130,246,.15)}
+  .cat-title{font-size:1.04rem;margin:2px 0 6px;font-weight:900}
+  .cat-desc{margin:0;color:var(--muted);font-weight:600;font-size:.95rem}
+
+  .grid-work{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+  .w-card{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid color-mix(in oklab, var(--line) 70%, var(--blue-500) 30%);border-radius:18px;box-shadow:var(--shadow-sm);padding:16px;text-align:center;cursor:pointer;position:relative;overflow:hidden}
+  .w-card:hover{box-shadow:0 18px 48px rgba(59,130,246,.15)}
+  .w-thumb{width:100%;aspect-ratio:16/10;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:2rem;color:var(--muted);border:1px dashed color-mix(in oklab, var(--panel-2) 70%, var(--blue-300) 30%)}
+  .w-ttl{font-weight:900;font-size:1.02rem;margin-top:8px}
+  .w-desc{color:var(--muted);font-weight:600;font-size:.94rem;margin:6px 0}
+
+  .modal-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.35);backdrop-filter:blur(10px);z-index:9999;animation:fadeIn .18s ease-out}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal{background:linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.5));border:1px solid color-mix(in oklab, var(--line) 60%, var(--blue-500));border-radius:20px;box-shadow:0 18px 48px rgba(59,130,246,.18);padding:24px;max-width:740px;width:min(92%,740px);position:relative;overflow:hidden;color:var(--ink);transform:translateY(12px) scale(.98);opacity:0;animation:pop .2s ease-out .05s forwards}
+  @keyframes pop{to{transform:none;opacity:1}}
+  body.dark .modal{background:linear-gradient(180deg, rgba(15,23,42,.65), rgba(15,23,42,.35));border-color:color-mix(in oklab,#1F2937 70%, var(--blue-500))}
+  .modal .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:10px;border:1px solid color-mix(in oklab, var(--line) 60%, var(--blue-500));display:grid;place-items:center;background:var(--panel);cursor:pointer;font-weight:900;color:var(--muted)}
+  .modal .img{width:100%;aspect-ratio:16/9;border-radius:16px;background:var(--bg);display:grid;place-items:center;font-size:3rem;color:var(--muted);margin:0 auto 10px;border:1px dashed color-mix(in oklab, var(--panel-2) 70%, var(--blue-300) 30%)}
+  .modal .title{font-weight:900;font-size:1.2rem;text-align:center}
+
+  /* İLETİŞİM */
+  .contact-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:16px; align-items:start}
+  @media (max-width:900px){.contact-wrap{grid-template-columns:1fr}}
+  .contact-card,.form{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid color-mix(in oklab, var(--line) 70%, var(--blue-500) 30%);border-radius:18px;padding:22px;box-shadow:var(--shadow-sm)}
+  .contact-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid color-mix(in oklab, var (--line) 70%, var(--blue-500) 30%);border-radius:14px;background:var(--bg);flex-wrap:wrap;word-break:break-word}
+  .contact-item .icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in oklab,var(--blue-500) 30%, var(--panel));font-weight:900;flex:0 0 auto}
+  .contact-item > div:nth-child(2){min-width:0;flex:1 1 220px}
+  .form .label{font-size:.92rem;font-weight:800;color:var(--muted);margin:4px 0 6px}
+  .textarea{resize:vertical;min-height:130px}
+  @media (min-width:769px){#backHomeFromContact{display:none !important}}
+  @media (max-width:480px){ .contact-card p, .contact-item p {font-size:.95rem} }
+
+  footer{border-top:1px solid color-mix(in oklab, var(--line) 60%, var(--blue-500));padding:26px 0;text-align:center;font-weight:800;color:var(--ink);position:relative}
+  footer .foot-inner{max-width:760px;margin:0 auto;padding:10px 18px;border-radius:999px;background:color-mix(in oklab, var(--panel) 72%, transparent);display:inline-block}
+
+  .reveal{opacity:0;transform:translateY(18px) scale(.985);filter:blur(4px);transition:opacity .6s ease,transform .6s ease,filter .6s ease}
+  .reveal.visible{opacity:1;transform:none;filter:none}
+
+  @media (max-width:768px){
+    .nav a,.nav button{padding:0 10px}
+    body, html{overflow-x:hidden}
+    header .hero{padding:60px 0 46px}
+  }
+
+  .toast{position:fixed;right:16px;bottom:16px;z-index:var(--z-toast);background:linear-gradient(180deg,var(--panel),var(--panel-2));color:var(--ink);border:1px solid color-mix(in oklab, var(--line) 60%, var(--blue-500));border-radius:14px;padding:12px 16px;box-shadow:0 18px 48px rgba(59,130,246,.18);transform:translateY(20px);opacity:0;transition:transform .28s ease,opacity .28s ease;max-width:360px;font-weight:700}
+  .toast.show{transform:translateY(0);opacity:1}
+  .toast .small{font-size:.92rem;color:var(--muted);font-weight:600}
+
+  :focus-visible{outline:3px solid rgba(59,130,246,.5); outline-offset:2px; border-radius:12px}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+
+  /* =========================
+     MINI ASİSTAN (yan dar, daha yüksek + ferah boşluk)
+     ========================= */
+  .assistant-fab{
+    position:fixed; right:16px; bottom:16px; z-index:var(--z-assistant);
+    width:60px; height:60px; border-radius:16px;
+    background:linear-gradient(180deg, var(--blue-600), var(--blue-700));
+    color:#fff; display:grid; place-items:center; font-size:22px; font-weight:900;
+    box-shadow:0 12px 28px rgba(2,6,23,.28);
+    border:1px solid rgba(147,197,253,.35);
+    cursor:pointer; transition:transform .15s ease, box-shadow .25s ease, filter .25s ease;
+  }
+  .assistant-fab:hover{ transform:translateY(-2px); box-shadow:0 16px 38px rgba(2,6,23,.34); filter:saturate(110%) }
+
+  .assistant-panel{
+    position:fixed; right:16px; bottom:88px; z-index:var(--z-assistant);
+    width:min(420px, 92vw);
+    height:min(88vh, 820px); /* daha yüksek açık */
+    display:none; flex-direction:column;
+    background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    border:1px solid color-mix(in oklab, var(--line) 60%, var(--blue-500));
+    border-radius:20px; box-shadow:0 18px 48px rgba(2,6,23,.38); overflow:hidden;
+    animation:panIn .18s ease-out;
+  }
+  @keyframes panIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .assistant-panel.show{ display:flex }
+
+  .ap-head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:14px 16px; background:color-mix(in oklab, var(--panel-2) 70%, var(--blue-200) 30%);
+    border-bottom:1px solid color-mix(in oklab, var(--line) 60%, var(--blue-500));
+  }
+  .ap-title{
+    font-weight:900; letter-spacing:.06em; text-transform:uppercase; font-size:1rem;
+    position:relative; color:transparent;
+    background-image:linear-gradient(90deg,#cfe3ff 0%,#93C5FD 20%,#ffffff 40%,#60A5FA 60%,#BFDBFE 80%,#cfe3ff 100%);
+    -webkit-background-clip:text;background-clip:text; background-size:200% 100%; animation:txtShimmer 6s linear infinite;
+  }
+  .ap-actions button{
+    height:38px; width:38px; border-radius:10px; border:1px solid color-mix(in oklab, var(--line) 60%, var(--blue-500));
+    background:var(--panel); cursor:pointer; font-weight:900; color:var(--muted)
+  }
+
+  .ap-body{
+    padding:22px;            /* daha ferah */
+    padding-bottom:56px;     /* whatsapp hissi için taban boşluk */
+    overflow:auto; display:flex; flex-direction:column; gap:12px;
+    min-height:320px;        /* boş alan */
+    background:
+      linear-gradient(180deg, color-mix(in oklab, var(--panel) 85%, transparent) 0%, transparent 60%);
+  }
+  .ap-msg{ display:flex; gap:10px; align-items:flex-start }
+  .ap-bot, .ap-user{
+    max-width:86%; padding:12px 14px; border-radius:14px; font-weight:700; line-height:1.45;
+    border:1px solid color-mix(in oklab, var(--line) 60%, var(--blue-500));
+    word-wrap:anywhere;
+  }
+  .ap-bot{ background:linear-gradient(180deg, var(--panel), var(--panel-2)); }
+  .ap-user{ background:linear-gradient(180deg, var(--blue-100), var(--blue-200)); color:#0B1220; }
+  body.dark .ap-user{ background:linear-gradient(180deg, #0e223f, #0c1d35); color:#EAF2FF }
+
+  .ap-foot{ display:flex; gap:8px; padding:14px; border-top:1px solid color-mix(in oklab, var(--line) 60%, var(--blue-500)); background:var(--panel) }
+  #apInput{ flex:1; min-height:56px; max-height:240px; padding:12px; resize:vertical }
+  #apSend{ white-space:nowrap }
+
+  .ap-typing{ display:inline-flex; align-items:center; gap:6px; opacity:.9 }
+  .dot{ width:6px; height:6px; border-radius:50%; background:color-mix(in oklab, var(--blue-500) 70%, var(--panel)); animation:blink 1.2s infinite ease-in-out }
+  .dot:nth-child(2){ animation-delay:.15s }
+  .dot:nth-child(3){ animation-delay:.3s }
+  @keyframes blink{ 0%,80%,100%{opacity:.2} 40%{opacity:1} }
+
+  @media (max-width:480px){
+    .assistant-panel{ bottom:76px; width:calc(100vw - 20px); right:10px; height:86vh }
+  }
+
+  /* Scroll güvenliği */
+  html{scroll-behavior:smooth}
+  body{overscroll-behavior-y:contain}
+</style>
+</head>
+<body>
+  <!-- Progress -->
+  <div class="progress" id="progress"></div>
+
+  <!-- App Bar -->
+  <div class="appbar" id="appbar">
+    <div class="container wrap">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">K</div>
+        <span class="brand-name"><span>KORVIA</span></span>
+      </div>
+
+      <div class="nav">
+        <div class="nav-search">
+          <input id="globalSearch" class="input" type="search" placeholder="Arayın: reklam, animasyon, afiş, logo, video…" aria-label="Genel arama" autocomplete="off">
+          <div id="searchDropdown" class="search-dd" role="listbox" aria-label="Arama sonuçları"></div>
+        </div>
+
+        <a href="#hakkimizda" data-nav>Hakkımızda</a>
+        <a href="#portfoy" data-nav>Portföy</a>
+        <a href="#iletisim" data-nav>İletişim</a>
+        <button id="themeToggle" class="toggle" title="Tema Değiştir" aria-label="Tema Değiştir">
+          <svg viewBox="0 0 24 24"><path d="M21.64 13.65A9 9 0 0110.35 2.36a9 9 0 1011.29 11.29z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header>
+    <div class="container hero">
+      <span class="meta">
+        <i></i>
+        <span class="meta-text" data-text="Yapay Zeka & 3D Tasarım Stüdyosu">Yapay Zeka & 3D Tasarım Stüdyosu</span>
+      </span>
+
+      <h2 class="brand-hero">KORVIA</h2>
+
+      <h1 class="title">Gelecekten İlham Alan Deneyimler</h1>
+      <p class="subtitle">Üretken yapay zeka, 3D görselleştirme ve etkileşimli arayüzlerle markalara <b>geleceğin estetiğini</b> bugünden taşıyoruz.</p>
+      <div class="stroke" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <!-- Hakkımızda -->
+  <section id="hakkimizda" class="reveal">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-title">Hakkımızda</span>
+        <span class="underline"></span>
+      </div>
+      <p class="center" style="max-width:980px;margin:auto;color:var(--muted);font-weight:600">
+        <b>KORVIA</b>, yapay zeka odaklı üretim süreçleri ve ileri düzey 3D sanatla çalışan bağımsız bir tasarım stüdyosudur.
+        Model eğitimi, görsel sentez, sahne kompozisyonu ve mikromimari arayüzler ile <b>fütüristik</b> ama <b>kullanılabilir</b> deneyimler üretir.
+      </p>
+      <div class="divider"></div>
+
+      <div class="skills">
+        <div class="skill-card reveal">
+          <div class="skill-ico">🤖</div>
+          <h3 class="skill-title">AI Entegrasyon</h3>
+          <p class="skill-desc">Görüntü üretimi, metin–görsel eşleştirme, akıllı içerik asistanları ve veriyle beslenen deneyimler.</p>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-ico">🧊</div>
+          <h3 class="skill-title">3D Görselleştirme</h3>
+          <p class="skill-desc">Sahneler, ürün mockup’ları, ışık/kaplama (PBR) düzeni ve animasyonlu anlatılar.</p>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-ico">✨</div>
+          <h3 class="skill-title">Etkileşimli Arayüz</h3>
+          <p class="skill-desc">Gerçek zamanlı shader efektleri, mikro animasyonlar ve yüksek performanslı web deneyimleri.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portföy -->
+  <section id="portfoy" class="reveal hide">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-title">Portföy</span>
+        <span class="underline"></span>
+      </div>
+
+      <div class="center mt-12">
+        <input id="catSearch" class="input" type="search" placeholder="Kategori ara… (AI, 3D, reklam, logo…)" style="max-width:520px">
+      </div>
+
+      <div id="kategoriGrid" class="grid-cat mt-8"></div>
+
+      <div id="worksWrap" class="mt-16"></div>
+    </div>
+  </section>
+
+  <!-- İletişim -->
+  <section id="iletisim" class="reveal hide">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-title">İletişim</span>
+        <span class="underline"></span>
+      </div>
+
+      <div class="contact-wrap">
+        <div class="contact-card reveal">
+          <h3 style="margin:0 0 10px;font-weight:900">Projeni Konuşalım</h3>
+          <p style="margin:0 0 12px;color:var(--muted);font-weight:600">Teknik ihtiyaçlarını ve görsel hedeflerini paylaş; birlikte en iyi çözümü tasarlayalım.</p>
+          <div class="contact-item">
+            <div class="icon">✉️</div>
+            <div>
+              <p style="margin:0;font-weight:900">E-posta</p>
+              <p style="margin:0;color:var(--muted);font-weight:700">korviadigital@gmail.com</p>
+            </div>
+          </div>
+          <div class="contact-item mt-12">
+            <div class="icon">📞</div>
+            <div>
+              <p style="margin:0;font-weight:900">Telefon</p>
+              <p style="margin:0;color:var(--muted);font-weight:700">0536 613 60 04</p>
+            </div>
+          </div>
+          <a class="contact-item mt-12" href="https://www.instagram.com/korviastore/" target="_blank" rel="noopener" style="text-decoration:none">
+            <div class="icon">📸</div>
+            <div>
+              <p style="margin:0;font-weight:900;display:flex;align-items:center;gap:8px">Instagram
+                <span class="btn pill" style="padding:6px 10px">Takip Et</span>
+              </p>
+              <p style="margin:0;color:var(--muted);font-weight:800">@korviastore</p>
+            </div>
+          </a>
+        </div>
+
+        <form class="form reveal" autocomplete="off" id="contactForm">
+          <div class="label">Adınız</div>
+          <input class="input" id="cName" type="text" placeholder="Ad Soyad" required />
+          <div class="label">E-posta</div>
+          <input class="input" id="cEmail" type="email" placeholder="ornek@eposta.com" required />
+          <div class="label">Konu</div>
+          <input class="input" id="cSubject" type="text" placeholder="Konu başlığı" required />
+          <div class="label">Mesajınız</div>
+          <textarea class="textarea input" id="cMessage" placeholder="Merhaba, ..." required></textarea>
+          <small id="msgCount" style="display:block;color:var(--muted);font-weight:700">0/1000</small>
+          <input type="text" id="website" name="website" style="display:none" tabindex="-1" autocomplete="off">
+
+          <div class="center mt-16">
+            <button class="btn pill" type="submit" id="formSubmitBtn">Gönder</button>
+          </div>
+          <div class="center mt-12">
+            <button class="btn pill" type="button" id="backHomeFromContact">Ana Sayfaya Dön</button>
+          </div>
+          <p id="cStatus" class="center mt-12" style="display:none;font-weight:700"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="reveal">
+    <div class="container">
+      <div class="foot-inner">&copy; 2025 KORVIA — Tüm hakları saklıdır.</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <button id="toTop" class="btn pill" style="position:fixed;right:16px;bottom:76px;display:none;z-index:80">↑ Başa dön</button>
+
+  <!-- Mini Asistan FAB + Panel -->
+  <button id="assistantFab" class="assistant-fab" title="Asistan">💬</button>
+  <div id="assistantPanel" class="assistant-panel" aria-live="polite">
+    <div class="ap-head">
+      <div class="ap-title">Korvia Asistan</div>
+      <div class="ap-actions">
+        <button id="apClose" title="Kapat">×</button>
+      </div>
+    </div>
+    <div id="apBody" class="ap-body">
+      <!-- Profesyonel ilk mesaj -->
+      <div class="ap-msg">
+        <div class="ap-bot">Merhaba, ben <b>Korvia Asistanınız</b>. <br/>Size nasıl yardımcı olabilirim?</div>
+      </div>
+    </div>
+    <div class="ap-foot">
+      <textarea id="apInput" class="input" placeholder="İsteğini yaz (örn: logo tasarımı, animasyon, 3D ürün render)…" rows="2"></textarea>
+      <button id="apSend" class="btn pill">Gönder</button>
+    </div>
+  </div>
+
+<script>
+  const GAS_WEBAPP_URL = "";
+  const THEME_KEY = 'korvia_theme';
+
+  /* ==== VERİ ==== */
+  const categories = [
+    { id: "genai",  name: "Generatif AI",     desc: "Metin→Görsel, stil aktarımı, varyasyonlar.", tags:["ai","yapay zeka","generatif","stil","prompt","sentez","gen ai"] },
+    { id: "uxai",   name: "AI UX/Asistan",    desc: "Akıllı arayüzler ve otomasyon.",               tags:["asistan","otomasyon","ara yüz","ui","ux","chatbot"] },
+    { id: "viz3d",  name: "3D Görseller",     desc: "Sahne, ürün ve ortam tasarımı.",               tags:["3d","ürün","mockup","render","viz","üç boyut"] },
+    { id: "motion", name: "Motion & Render",  desc: "Kısa loop’lar ve geçişler.",                   tags:["motion","animasyon","video","reklam","intro"] },
+    { id: "shader", name: "WebGL / Shader",   desc: "Gerçek zamanlı efektler.",                    tags:["webgl","shader","glsl","etkileşimli","efekt"] },
+    { id: "reklam", name: "Reklam Tasarımı",  desc: "Sosyal medya ve kampanya setleri.",           tags:["reklam","post","story","kampanya","video"] },
+    { id: "afis",   name: "Afiş Tasarımı",    desc: "Afiş / poster / etkinlik grafikleri.",        tags:["afiş","poster","banner","kampanya"] },
+    { id: "logo",   name: "Logo Tasarımı",    desc: "Kurumsal kimlik ve marka sistemi.",           tags:["logo","kurumsal","kimlik","marka"] },
+    { id: "banner", name: "Banner Tasarımı",  desc: "Web, mağaza ve reklam banner’ları.",          tags:["banner","web banner","reklam"] },
+    { id: "anim2d", name: "2D Animasyon",     desc: "Karakter ve sahne animasyonları.",            tags:["2d","animasyon","motion","video"] },
+    { id: "oyunkar",name: "Oyun Karakteri",   desc: "2D/3D karakter konsept ve modelleme.",        tags:["oyun","karakter","konsept","model"] },
+  ];
+  const works = {
+    genai: Array.from({length:8},(_,i)=>({ id:"genai"+(i+1),  title:"Generatif Seri "+(i+1), desc:"Stil karışımı, prompt mühendisliği.", thumb:"🧠", tags:["ai","generatif","stil","sentez"] })),
+    uxai:  Array.from({length:6},(_,i)=>({ id:"uxai"+(i+1),   title:"AI Asistan "+(i+1),    desc:"Akış tasarımı, bağlam farkındalığı.", thumb:"🤝", tags:["asistan","otomasyon","ui","ux"] })),
+    viz3d: Array.from({length:10},(_,i)=>({id:"viz3d"+(i+1),  title:"3D Sahne "+(i+1),      desc:"Işık & PBR kaplama, kompozisyon.",   thumb:"🧊", tags:["3d","render","mockup"] })),
+    motion:Array.from({length:6},(_,i)=>({ id:"motion"+(i+1), title:"Motion Deney "+(i+1),  desc:"Loop ve geçişler.",                  thumb:"🎞️", tags:["motion","animasyon","video"] })),
+    shader:Array.from({length:6},(_,i)=>({ id:"shader"+(i+1), title:"Shader Efekti "+(i+1), desc:"GLSL tabanlı deney.",                thumb:"✨", tags:["shader","webgl","efekt"] })),
+    reklam:Array.from({length:6},(_,i)=>({ id:"reklam"+(i+1), title:"Reklam Seti "+(i+1), desc:"Post, story, kampanya görselleri.", thumb:"📣", tags:["reklam","post","story","video"] })),
+    afis:  Array.from({length:6},(_,i)=>({ id:"afis"+(i+1),   title:"Afiş Tasarımı "+(i+1), desc:"Etkinlik/duyuru afişleri.",        thumb:"📰", tags:["afiş","poster","kampanya"] })),
+    logo:  Array.from({length:6},(_,i)=>({ id:"logo"+(i+1),   title:"Logo Çalışması "+(i+1), desc:"Kurumsal kimlik, işaret.",         thumb:"🔶", tags:["logo","kimlik","marka"] })),
+    banner:Array.from({length:6},(_,i)=>({ id:"banner"+(i+1), title:"Banner "+(i+1),        desc:"Web ve reklam banner’ları.",        thumb:"📐", tags:["banner","web","reklam"] })),
+    anim2d:Array.from({length:6},(_,i)=>({ id:"anim2d"+(i+1), title:"2D Animasyon "+(i+1),  desc:"Karakter/sahne animasyonları.",     thumb:"🎬", tags:["2d","animasyon","motion"] })),
+    oyunkar:Array.from({length:6},(_,i)=>({ id:"oyunkar"+(i+1),title:"Karakter "+(i+1),     desc:"Konsept ve modelleme.",             thumb:"🎮", tags:["oyun","karakter","konsept"] })),
+  };
+
+  /* ==== ELEMENTLER ==== */
+  const progressBar = document.getElementById('progress');
+  const kategoriGrid = document.getElementById('kategoriGrid');
+  const worksWrap = document.getElementById('worksWrap');
+  const toastEl = document.getElementById('toast');
+  const themeToggle = document.getElementById('themeToggle');
+  const toTop = document.getElementById('toTop');
+  const globalSearch = document.getElementById('globalSearch');
+  const searchDropdown = document.getElementById('searchDropdown');
+  const appbarEl = document.getElementById('appbar');
+
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progressBar.style.width = scrolled + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('load', updateProgress);
+
+  // Scroll'da appbar opaklaşsın
+  function onScrollBarOpacity(){
+    if(window.scrollY > 8){ appbarEl.classList.add('scrolled'); }
+    else{ appbarEl.classList.remove('scrolled'); }
+  }
+  window.addEventListener('scroll', onScrollBarOpacity, {passive:true});
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+  function showToast(msg, sub=''){
+    toastEl.innerHTML = `<div><b>${msg}</b>${sub?` <span class="small">${sub}</span>`:''}</div>`;
+    toastEl.classList.add('show');
+    setTimeout(()=> toastEl.classList.remove('show'), 2200);
+  }
+
+  let isDark = true;
+  function setTheme(dark){
+    document.body.classList.toggle('dark', !!dark);
+    isDark = !!dark;
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    showToast(isDark ? 'Karanlık mod aktif' : 'Beyaz mod aktif');
+  }
+  themeToggle.addEventListener('click', ()=> setTheme(!isDark));
+
+  function applyNavShimmer(sectionId){
+    document.querySelectorAll('.nav a[data-nav]').forEach(a=>{
+      const isActive = a.getAttribute('href') === '#'+sectionId;
+      a.classList.toggle('active', isActive);
+      a.classList.toggle('shimmer', isActive);
+    });
+  }
+  function showOnly(sectionId){
+    ['hakkimizda','portfoy','iletisim'].forEach(id=>{
+      const el = document.getElementById(id);
+      if(el){ el.classList.toggle('hide', id !== sectionId); }
+    });
+    applyNavShimmer(sectionId);
+    if(sectionId === 'portfoy'){ renderCategories(); }
+    if(sectionId === 'iletisim'){
+      const backBtn = document.getElementById('backHomeFromContact');
+      if(backBtn){ backBtn.onclick = ()=>{ navigateTo('#hakkimizda'); ensureAboutVisible(); }; }
+    }
+  }
+  function navigateTo(hash, {scroll=true} = {}){
+    const target = (hash||'#hakkimizda').replace('#','');
+    showOnly(target);
+    if(target==='hakkimizda') ensureAboutVisible();
+    if(scroll){ document.getElementById(target)?.scrollIntoView({behavior:'smooth'}); }
+    else{ window.scrollTo({top:0,left:0,behavior:'auto'}); }
+    if(location.hash !== '#'+target){ history.replaceState(null,'','#'+target); }
+  }
+  window.addEventListener('hashchange', ()=> navigateTo(location.hash));
+  document.querySelectorAll('[data-nav]').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      e.preventDefault();
+      a.setAttribute('aria-busy','true');
+      setTimeout(()=> a.removeAttribute('aria-busy'), 400);
+      navigateTo(a.getAttribute('href'), {scroll:true});
+    });
+  });
+
+  function renderCategories(){
+    const searchInput = document.getElementById('catSearch');
+    const q = (searchInput?.value || '').toLowerCase();
+    const filtered = q
+      ? categories.filter(c => (c.name + ' ' + c.desc + ' ' + (c.tags||[]).join(' ')).toLowerCase().includes(q))
+      : categories;
+
+    kategoriGrid.innerHTML = filtered.map(c=>`
+      <div class="cat-card reveal" role="button" tabindex="0" data-cat="${c.id}">
+        <div class="cat-title">${c.name}</div>
+        <p class="cat-desc">${c.desc}</p>
+      </div>
+    `).join('');
+
+    worksWrap.innerHTML = '';
+    kategoriGrid.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+    kategoriGrid.querySelectorAll('.cat-card').forEach(card=>{
+      card.addEventListener('click', ()=> showCategory(card.getAttribute('data-cat')));
+      card.addEventListener('keypress', (e)=>{ if(e.key==='Enter') showCategory(card.getAttribute('data-cat')); });
+    });
+  }
+
+  function showCategory(catId){
+    const list = works[catId]||[];
+    const title = categories.find(c=>c.id===catId)?.name || '';
+
+    worksWrap.innerHTML = `
+      <div class="center">
+        <span class="meta"><i></i><span class="meta-text" data-text="${title}">${title}</span></span>
+      </div>
+      <div class="grid-work mt-16">
+        ${list.map(w=>`
+          <div class="w-card reveal" data-w="${w.id}" data-cat="${catId}">
+            <div class="w-thumb">${w.thumb}</div>
+            <div class="w-ttl">${w.title}</div>
+            <div class="w-desc">${w.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="center mt-16">
+        <button class="btn pill" id="backToCats">← Kategorilere Dön</button>
+      </div>
+    `;
+    kategoriGrid.innerHTML = '';
+    worksWrap.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+    document.getElementById('backToCats').addEventListener('click', ()=> renderCategories());
+    worksWrap.querySelectorAll('.w-card').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        const id = card.getAttribute('data-w');
+        const cat = card.getAttribute('data-cat');
+        const item = (works[cat]||[]).find(x=>x.id===id);
+        if(item) openWorkModal(item);
+      });
+    });
+    document.getElementById('worksWrap')?.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function buildModal(inner){
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.innerHTML = inner;
+    document.body.appendChild(overlay);
+    const modalEl = overlay.querySelector('.modal');
+    const close = ()=>{ overlay.style.animation='fadeOut .14s ease-out forwards'; setTimeout(()=> overlay.remove(), 120); }
+    overlay.addEventListener('click', (e)=>{ if(!modalEl.contains(e.target)) close(); });
+    overlay.querySelector('.close')?.addEventListener('click', close);
+    function onKey(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown', onKey);} }
+    document.addEventListener('keydown', onKey);
+    return overlay;
+  }
+  function openWorkModal(item){
+    buildModal(`
+      <div class="modal" role="dialog" aria-modal="true" aria-label="${item.title}">
+        <button class="close" title="Kapat" aria-label="Kapat">&times;</button>
+        <div class="img">${item.thumb}</div>
+        <div class="title">${item.title}</div>
+        <p class="center" style="color:var(--muted);font-weight:600;margin-top:8px">${item.desc}</p>
+      </div>
+    `);
+  }
+
+  /* ==== GENEL ARAMA — kategoriye götür ==== */
+  const serviceAliases = [
+    {title:"Reklam Tasarımı",        type:"service", cat:"reklam", kw:["reklam","reklam tasarım","sosyal medya reklam","post","story","video"]},
+    {title:"Animasyon / Motion",     type:"service", cat:"motion", kw:["animasyon","motion","video","intro","geçiş"]},
+    {title:"Afiş / Poster Tasarımı", type:"service", cat:"afis",   kw:["afiş","poster","banner","kampanya"]},
+    {title:"Logo Tasarımı",          type:"service", cat:"logo",   kw:["logo","kurumsal","marka","kimlik"]},
+    {title:"Banner Tasarımı",        type:"service", cat:"banner", kw:["banner","web banner","reklam"]},
+    {title:"2D Animasyon",           type:"service", cat:"anim2d", kw:["2d","2d animasyon","karakter animasyon","motion graphic"]},
+    {title:"Oyun Karakteri",         type:"service", cat:"oyunkar",kw:["oyun","karakter","konsept","model"]},
+    {title:"Yapay Zeka ile Tasarım", type:"service", cat:"genai",  kw:["yapay zeka","ai","generatif","stil aktarımı","sentez"]},
+    {title:"Video Prodüksiyon",      type:"service", cat:"motion", kw:["video","kurgu","render","animasyon"]}
+  ];
+  function buildSearchIndex(){
+    const index=[];
+    for(const c of categories){ index.push({id:c.id,type:'category',title:c.name,sub:c.desc,cat:c.id,tags:c.tags||[]}); }
+    Object.entries(works).forEach(([catId,list])=> list.forEach(w=> index.push({id:w.id,type:'work',title:w.title,sub:w.desc,cat:catId,tags:w.tags||[]})));
+    serviceAliases.forEach(s=> index.push({id:'svc_'+s.title, type:'service', title:s.title, sub:s.kw.join(', '), cat:s.cat, tags:s.kw}));
+    return index;
+  }
+  const SEARCH_INDEX = buildSearchIndex();
+  function querySearch(q){
+    const t=(q||'').trim().toLowerCase(); if(!t) return [];
+    const words=t.split(/\s+/).filter(Boolean);
+    const score=(item)=>{
+      const hay=(item.title+' '+item.sub+' '+(item.tags||[]).join(' ')).toLowerCase();
+      let s=0; for(const w of words){ if(hay.includes(w)) s+=2; if((item.tags||[]).some(tag=>tag.toLowerCase()===w)) s+=2; if(item.title.toLowerCase().startsWith(w)) s+=1; }
+      if(item.type==='service') s+=.5; if(item.type==='category') s+=.25; return s;
+    };
+    return SEARCH_INDEX.map(it=>({...it,_s:score(it)})).filter(it=>it._s>0).sort((a,b)=>b._s-a._s).slice(0,20);
+  }
+  function groupResults(list){ const g={service:[],category:[],work:[]}; list.forEach(it=> g[it.type]?.push(it)); return g; }
+  function goToPortfolioCategory(catId){
+    navigateTo('#portfoy',{scroll:false});
+    requestAnimationFrame(()=>{ showCategory(catId); });
+  }
+  function renderSearchDD(results){
+    if(!results.length){ searchDropdown.classList.remove('show'); searchDropdown.innerHTML=''; return; }
+    const g=groupResults(results);
+    const sec=(label,arr)=> arr.length?`
+      <div class="dd-section">${label}</div>
+      ${arr.map(it=>`
+        <div class="dd-item" role="option" data-type="${it.type}" data-id="${it.id}" data-cat="${it.cat}">
+          <div>🔎</div><div><div class="t"><b>${it.title}</b></div><div class="s">${it.sub}</div></div>
+        </div>`).join('')}
+    `:'';
+    searchDropdown.innerHTML = sec('Servisler',g.service)+sec('Kategoriler',g.category)+sec('İşler',g.work);
+    searchDropdown.classList.add('show');
+    searchDropdown.querySelectorAll('.dd-item').forEach(el=>{
+      el.addEventListener('click', ()=>{ goToPortfolioCategory(el.getAttribute('data-cat')); searchDropdown.classList.remove('show'); globalSearch.blur(); });
+    });
+  }
+  let searchTimer=null;
+  globalSearch?.addEventListener('input',(e)=>{ clearTimeout(searchTimer); const val=e.target.value; searchTimer=setTimeout(()=>renderSearchDD(querySearch(val)),120); });
+  globalSearch?.addEventListener('focus',()=> renderSearchDD(querySearch(globalSearch.value||'')));
+  globalSearch?.addEventListener('keydown',(e)=>{
+    if(e.key==='Enter'){ e.preventDefault(); const res=querySearch(globalSearch.value||''); if(res.length){ goToPortfolioCategory(res[0].cat); } searchDropdown.classList.remove('show'); globalSearch.blur(); }
+    else if(e.key==='Escape'){ searchDropdown.classList.remove('show'); globalSearch.blur(); }
+  });
+  document.addEventListener('click',(e)=>{ if(!searchDropdown.contains(e.target) && e.target!==globalSearch){ searchDropdown.classList.remove('show'); } });
+
+  /* ==== İLETİŞİM FORMU ==== */
+  const emailRegex=/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+  const msg=document.getElementById('cMessage');
+  const msgCount=document.getElementById('msgCount');
+  const submitBtn=document.getElementById('formSubmitBtn');
+  msg.setAttribute('maxlength','1000');
+  msg.addEventListener('input', ()=> msgCount.textContent = `${msg.value.length}/1000`);
+  document.getElementById('contactForm')?.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const name=document.getElementById('cName').value.trim();
+    const fromEmail=document.getElementById('cEmail').value.trim();
+    const subject=document.getElementById('cSubject').value.trim();
+    const message=msg.value.trim();
+    const statusEl=document.getElementById('cStatus');
+    if(document.getElementById('website').value){ return; }
+    if(!emailRegex.test(fromEmail)){ statusEl.style.display='block'; statusEl.style.color='#dc2626'; statusEl.textContent='Lütfen geçerli bir e-posta adresi girin.'; return; }
+    if(!GAS_WEBAPP_URL){ statusEl.style.display='block'; statusEl.style.color='#dc2626'; statusEl.textContent='Mail servisi yapılandırılmadı. GAS_WEBAPP_URL değerini doldurun.'; showToast('Gönderilemedi','Mail servisi yok'); return; }
+    statusEl.style.display='block'; statusEl.style.color='var(--muted)'; statusEl.textContent='Gönderiliyor...'; submitBtn.setAttribute('aria-busy','true');
+    try{
+      const res=await fetch(GAS_WEBAPP_URL,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email:fromEmail,subject,message})});
+      const data=await res.json().catch(()=>({ok:false}));
+      if(res.ok && data && data.ok){ statusEl.style.color='#16a34a'; statusEl.textContent='Mesajınız gönderildi. Teşekkür ederiz!'; showToast('Teşekkürler','Mesajınız iletildi'); e.target.reset(); msgCount.textContent='0/1000'; }
+      else{ throw new Error((data && data.error)||'Gönderim başarısız'); }
+    }catch(err){ statusEl.style.color='#dc2626'; statusEl.textContent='Gönderim sırasında hata oluştu. Lütfen daha sonra tekrar deneyin.'; showToast('Gönderilemedi','Sunucuya ulaşılamadı'); }
+    finally{ submitBtn.removeAttribute('aria-busy'); }
+  });
+
+  /* ==== SCROLL TO TOP ==== */
+  window.addEventListener('scroll', ()=>{ toTop.style.display=(window.scrollY>420)?'block':'none'; }, {passive:true});
+  toTop.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+  /* ==== HAKKIMIZDA'yı MUTLAKA GÖRÜNÜR YAP ==== */
+  function ensureAboutVisible(){
+    const about=document.getElementById('hakkimizda');
+    if(!about) return;
+    // Bölümü asla gizleme
+    about.classList.remove('hide');
+    // reveal animini beklemeden tüm alt öğeleri görünür yap
+    about.classList.add('visible');
+    about.querySelectorAll('.reveal').forEach(el=> el.classList.add('visible'));
+  }
+
+  /* ==== BAŞLANGIÇ ==== */
+  function init(){
+    if('scrollRestoration' in history){ history.scrollRestoration='manual'; }
+    // En üste ve tema
+    window.scrollTo({top:0,left:0,behavior:'auto'});
+    document.body.classList.add('dark'); isDark=true; localStorage.setItem(THEME_KEY,'dark');
+
+    // İlk açılışta HAKKIMIZDA
+    history.replaceState(null,'','#hakkimizda');
+    ensureAboutVisible();                // <-- ana düzeltme
+    navigateTo('#hakkimizda',{scroll:false});
+    applyNavShimmer('hakkimizda');
+
+    renderCategories();
+    document.getElementById('catSearch')?.addEventListener('input', ()=> renderCategories());
+    updateProgress();
+    onScrollBarOpacity();
+  }
+  window.addEventListener('load', init);
+
+  /* =========================
+     MINI ASİSTAN — Akıllı Yönlendirme (otomatik)
+     ========================= */
+  const assistantFab=document.getElementById('assistantFab');
+  const assistantPanel=document.getElementById('assistantPanel');
+  const apBody=document.getElementById('apBody');
+  const apInput=document.getElementById('apInput');
+  const apSend=document.getElementById('apSend');
+  const apClose=document.getElementById('apClose');
+
+  function apOpen(){ assistantPanel.classList.add('show'); apInput.focus(); }
+  function apClosePanel(){ assistantPanel.classList.remove('show'); }
+  assistantFab.addEventListener('click', apOpen);
+  apClose.addEventListener('click', apClosePanel);
+
+  // Shift+Enter yeni satır, Enter gönder
+  apInput.addEventListener('keydown', (e)=>{
+    if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); handleSend(); }
+  });
+
+  function apAddUser(text){
+    if(!text) return;
+    const row=document.createElement('div'); row.className='ap-msg';
+    row.innerHTML=`<div class="ap-user">${escapeHtml(text)}</div>`;
+    apBody.appendChild(row); apBody.scrollTop=apBody.scrollHeight;
+  }
+  function apAddBot(html){
+    const row=document.createElement('div'); row.className='ap-msg';
+    const div=document.createElement('div'); div.className='ap-bot'; div.innerHTML=html;
+    row.appendChild(div); apBody.appendChild(row); apBody.scrollTop=apBody.scrollHeight;
+  }
+  function apTyping(on=true){
+    if(on){
+      const row=document.createElement('div'); row.className='ap-msg'; row.id='ap-typing';
+      row.innerHTML=`<div class="ap-bot"><span class="ap-typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>`;
+      apBody.appendChild(row); apBody.scrollTop=apBody.scrollHeight;
+    }else{
+      document.getElementById('ap-typing')?.remove();
+    }
+  }
+  function escapeHtml(s){ return s.replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[m]); }
+
+  apSend.addEventListener('click', handleSend);
+  function handleSend(){
+    const q=apInput.value.trim(); if(!q) return;
+    apAddUser(q); apInput.value='';
+    apTyping(true);
+    setTimeout(()=>{ apTyping(false); smartAutoRoute(q); }, 220 + Math.min(800, q.length*10));
+  }
+
+  /* ---- NLP Yardımcıları ---- */
+  const CAT_SYNONYMS = {
+    reklam:   ['reklam','ads','advert','kampanya','sponsorlu','tanıtım','meta ads','instagram reklam','facebook reklam','tiktok reklam','google ads'],
+    banner:   ['banner','web banner','üst görsel','cover','kapak','hero görsel'],
+    logo:     ['logo','logotype','kurumsal kimlik','branding','marka','logo tasarım','logo tasarımı'],
+    afis:     ['afiş','poster','duyuru','etkinlik afişi','poster tasarım','afiş tasarımı'],
+    anim2d:   ['2d','2d animasyon','karakter animasyon','motion graphic','cutout','frame by frame'],
+    motion:   ['motion','animasyon','video','intro','geçiş','prodüksiyon','render','montaj','kurgu','kurgulama'],
+    viz3d:    ['3d','üç boyut','product render','mockup','sahne','modelleme','pbr','kaplama','render alma','3d ürün','3d render'],
+    shader:   ['shader','webgl','glsl','efekt','gerçek zamanlı','particle','post-processing'],
+    genai:    ['ai','yapay zeka','generatif','gen ai','stil aktarımı','sentez','prompt','sdxl','controlnet','gen ai'],
+    uxai:     ['asistan','chatbot','ui','ux','akıllı arayüz','otomasyon','workflow','entegrasyon'],
+    oyunkar:  ['oyun karakteri','character','oyun modeli','game char','konsept','retopo','oyun char','game character']
+  };
+
+  function normalize(t){
+    return t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9çğıöşü\s]/gi,' ');
+  }
+
+  function detectCategories(text){
+    const t = normalize(text);
+    const tokens = t.split(/\s+/).filter(Boolean);
+    const hits = {};
+    for(const [cat, words] of Object.entries(CAT_SYNONYMS)){
+      let score = 0;
+      for(const w of words){ if(t.includes(w)) score += 2; }
+      for(const token of tokens){ if(words.includes(token)) score += 1; }
+      hits[cat] = score;
+    }
+    const ranked = Object.entries(hits).sort((a,b)=>b[1]-a[1]);
+    return { ranked, best: ranked[0], second: ranked[1] };
+  }
+
+  function catTitle(id){ return categories.find(c=>c.id===id)?.name || 'Kategori'; }
+
+  // OTOMATİK YÖNLENDİRME
+  function smartAutoRoute(raw){
+    const t = raw.trim();
+
+    // hızlı kısayollar
+    if(/(mail|e-?posta|email)/i.test(t)){ apAddBot('E-posta: <b>korviadigital@gmail.com</b>'); return; }
+    if(/telefon|numara|ara\b/i.test(t)){ apAddBot('Telefon: <b>0536 613 60 04</b>'); return; }
+    if(/instagram|ig\b/i.test(t)){ apAddBot('Instagram: <a href="https://www.instagram.com/korviastore/" target="_blank" rel="noopener">@korviastore</a>'); return; }
+
+    const { best, second } = detectCategories(t);
+    const bestId = best?.[0];
+    const bestScore = best?.[1]||0;
+    const secondScore = second?.[1]||0;
+
+    if(bestId && (bestScore >= 3 || bestScore > secondScore)){
+      apAddBot(`→ <b>${catTitle(bestId)}</b> açıldı.`);
+      goToPortfolioCategory(bestId);
+      return;
+    }
+
+    apAddBot('Tam anlayamadım. Örn: <b>logo</b>, <b>animasyon</b>, <b>3D</b>, <b>reklam</b> gibi yazarsan direkt ilgili portföy açılır.');
+  }
+
+</script>
+</body>
+</html>
